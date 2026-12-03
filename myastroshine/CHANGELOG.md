@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.3
+
+### Fixes
+
+- Astrodex handoff tokens with characters outside the base64url alphabet are rejected again
+  (the check relied on a padding error that Python 3.15 no longer raises).
+- Security: dependencies brought to their latest releases, including `markdown-to-jsx` 9.11.0
+  (raw HTML hardening) and fixes for build-tool advisories (`cross-spawn`, `minimatch`). See
+  [docs/deps/](https://github.com/myastroboard/myastroshine/blob/v0.6.3/docs/deps/).
+
+### Breaking changes
+
+- The backend now runs on Python 3.15 (Docker images and CI); running it from source needs
+  Python 3.15 or later.
+
+Release notes: <https://github.com/myastroboard/myastroshine/releases/tag/v0.6.3>
+
 ## 0.6.2
 
 ### Features
