@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.9.3
+
+### Features
+
+- MQTT / Home Assistant: the next Full Moon's traditional name and supermoon / micromoon / Blue Moon flags are
+  published as `next_full_moon` and `next_event` attributes, for lovelace-myastroboard-card
+  ([HOME_ASSISTANT.md](https://github.com/myastroboard/myastroboard/blob/v1.9.3/docs/HOME_ASSISTANT.md)).
+- Astrodex Photo Map: Leaflet.markercluster 2.0.0, with smoother cluster animations and photo bubbles reachable by
+  keyboard and named for screen readers; MapLibre GL JS 6.21.0 for the map backgrounds.
+- MyAstroDisplay connector (off by default): pair a desk screen with a 6-digit code in My settings -> My screens; it
+  polls a pre-computed summary of tonight through the versioned API `/api/myastrodisplay/v1/`. Each screen's orientation, brightness and night dimming are
+  set from its card. Setup guide: [MYASTRODISPLAY.md](https://github.com/myastroboard/myastroboard/blob/v1.9.3/docs/MYASTRODISPLAY.md); API: [MYASTRODISPLAY_API.md](https://github.com/myastroboard/myastroboard/blob/v1.9.3/docs/MYASTRODISPLAY_API.md).
+
+### Fixes
+
+- Upcoming events: a Full Moon (or supermoon) no longer drops out of the timeline on its own evening once
+  its exact peak time has passed ([ASTROPHOTOGRAPHY.md](https://github.com/myastroboard/myastroboard/blob/v1.9.3/docs/ASTROPHOTOGRAPHY.md#full-moons-astroweatherfull_moonspy)).
+- Events: "next event" (events page, MQTT `next_event` used by lovelace-myastroboard-card) no
+  longer picks a comet whose brightness peak is already past while it is still listed.
+- Footer: the "Install app" button is now the same height as the language and theme pickers.
+- Astrophotography: the "Your astro year is ready" banner is a dismissible alert, its close button stays in the
+  top-right corner on a phone (#297).
+- Footer: changing the language on a phone no longer leaves a blank screen until the next touch (#298).
+- Language: after login, the account's language now applies to the whole page; static titles and tabs (My settings among
+  them) could stay in the browser's language.
+- My settings and Community -> Members: every sub-tab follows the App settings layout (light panel for the fields, buttons below it); the
+  notification rows show their "Notify before" picker on the right again, as designed.
+- Community: a member's pictures open in the Astrodex slideshow instead of a bare image page; their equipment shows
+  as tiles like their badges.
+
+Release notes: <https://github.com/myastroboard/myastroboard/releases/tag/v1.9.3>
+
 ## 1.9.2
 
 ### Features
