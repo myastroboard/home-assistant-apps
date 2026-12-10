@@ -46,8 +46,28 @@ jobs:
             echo "No open update pull request at ${HEAD_SHA}: closed, or superseded by a newer push."
             exit 0
           fi
-          # Wait for every other check on the PR too (any added later), and stop
-          # on the first failure: a red check leaves the PR for the maintainer.
-          gh pr checks "$pr" --watch --fail-fast --interval 30
+          # Wait for every other check on the commit too (any added later), and
+          # stop on the first failure: a red check leaves the PR for the
+          # maintainer. A check counts as finished once it has a conclusion,
+          # not by its status: GitHub can leave a finished job's status at
+          # in_progress (conclusion and completed_at set), which kept
+          # `gh pr checks --watch` waiting until the job timeout.
+          while :; do
+            checks=$(gh api --paginate "repos/${GH_REPO}/commits/${HEAD_SHA}/check-runs?per_page=100" \
+              --jq '.check_runs[] | [(.conclusion // "pending"), .name] | @tsv')
+            statuses=$(gh api --paginate "repos/${GH_REPO}/commits/${HEAD_SHA}/statuses?per_page=100" \
+              --jq '.[] | [.state, .context] | @tsv' | awk -F'\t' '!seen[$2]++')
+            echo "$checks"
+            echo "$statuses"
+            if printf '%s\n%s\n' "$checks" "$statuses" \
+              | grep -Ev '^(success|skipped|neutral|pending)?([[:space:]]|$)' | grep -q .; then
+              echo "A check failed: leaving the pull request for the maintainer."
+              exit 1
+            fi
+            if ! printf '%s\n%s\n' "$checks" "$statuses" | grep -q '^pending'; then
+              break
+            fi
+            sleep 30
+          done
           # --match-head-commit refuses the merge if the branch moved meanwhile.
           gh pr merge "$pr" --squash --admin --match-head-commit "$HEAD_SHA"
