@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.9.4
+
+### Features
+
+- MyAstroDisplay: the summary carries the Sun and Moon altitude over 24 h (`sky_track`) and its labels, for the
+  screen's new "Sun and Moon" page ([API](https://github.com/myastroboard/myastroboard/blob/v1.9.4/docs/MYASTRODISPLAY_API.md)).
+
+### Fixes
+
+- Meteor showers: the maximum is now computed from the IMO solar longitude (Geminids 2026: December 14, not 12),
+  with IMO ZHRs, radiants and activity periods, and the Leonids added ([details](https://github.com/myastroboard/myastroboard/blob/v1.9.4/docs/ASTROPHOTOGRAPHY.md)).
+- MyAstroDisplay: meteor showers and comets reach the screen at dusk of their night and stay listed until
+  06:00, not at midday ([API](https://github.com/myastroboard/myastroboard/blob/v1.9.4/docs/MYASTRODISPLAY_API.md)).
+
+Release notes: <https://github.com/myastroboard/myastroboard/releases/tag/v1.9.4>
+
 ## 1.9.3
 
 ### Features
