@@ -10,7 +10,6 @@ image: myastroboard/myastroshine
 arch:
   - amd64
   - aarch64
-stage: experimental
 # Sidebar panel. The image trusts the Supervisor's ingress headers by itself
 # (SUPERVISOR_TOKEN + the Supervisor's address), nothing to set here.
 ingress: true
