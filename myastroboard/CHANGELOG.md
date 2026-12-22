@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.10.1
+
+### Fixes
+
+- Equipment: the "New ..." buttons are no longer cut off on a phone, and the Edit and Delete buttons of each card
+  carry a label, in every tab.
+- Navigation: on a phone, the open menu no longer touches the menu button.
+- Docker: `PUID` / `PGID` run the application as a host user, which a Synology NAS needs; a data folder that is
+  missing or not writable is now explained instead of looping on a Python error ([1.INSTALLATION.md](https://github.com/myastroboard/myastroboard/blob/v1.10.1/docs/1.INSTALLATION.md#on-a-synology-nas-dsm-over-ssh)).
+- SkyTonight: with two server workers, the first calculation after a start no longer waits 10 minutes for a cache
+  update that already finished in the other worker ([CACHE_SYSTEM.md](https://github.com/myastroboard/myastroboard/blob/v1.10.1/docs/CACHE_SYSTEM.md#3-cachecache_schedulerpy---background-task-management)).
+
+Release notes: <https://github.com/myastroboard/myastroboard/releases/tag/v1.10.1>
+
 ## 1.10.0
 
 ### Features
