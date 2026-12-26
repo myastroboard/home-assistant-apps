@@ -16,19 +16,28 @@ concurrency:
   group: update-apps
   cancel-in-progress: false
 
+# The branch and the pull request are written with the MyAstroBot token, not GITHUB_TOKEN.
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: Create the MyAstroBot token
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.MYASTROBOT_CLIENT_ID }}
+          private-key: ${{ secrets.MYASTROBOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          # A PAT (not GITHUB_TOKEN) so the bot's PR can be opened and triggers the checks.
-          token: ${{ secrets.GH_PAT }}
+          # The App's token (not GITHUB_TOKEN) so the bot's PR can be opened and triggers the checks.
+          token: ${{ steps.bot.outputs.token }}
 
       - name: Check upstream releases
         id: update
@@ -39,12 +48,14 @@ jobs:
       - name: Open or update pull request
         if: steps.update.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GH_PAT }}
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
           MESSAGE: ${{ steps.update.outputs.message }}
           BRANCH: bot/update-apps
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commits carry the App's identity, like the pull request.
+          bot_id="$(gh api '/users/myastrobot%5Bbot%5D' --jq .id)"
+          git config user.name "myastrobot[bot]"
+          git config user.email "${bot_id}+myastrobot[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
           git add -- */config.yaml */CHANGELOG.md
           git commit -m "$MESSAGE"
