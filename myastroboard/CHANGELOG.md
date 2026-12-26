@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.10.2
+
+### Features
+
+- i18n: add Catalan (`ca`) as a seventh interface language, with a full UI translation, localized
+  webmanifest and backend translation registry, by @albcn (#328, [7.TRANSLATIONS.md](https://github.com/myastroboard/myastroboard/blob/v1.10.2/docs/7.TRANSLATIONS.md)).
+
+### Fixes
+
+- Docker: on a Synology NAS, `PGID` is the group the data folder's access rights let write, usually 101
+  (administrators), and the startup error now gives its reason ([1.INSTALLATION.md](https://github.com/myastroboard/myastroboard/blob/v1.10.2/docs/1.INSTALLATION.md#on-a-synology-nas-dsm-over-ssh)).
+- Maps: the icons are back on every map background, after OpenStreetMap moved its icon set; they now ship with the
+  application, so such a change can no longer remove them ([CACHE_SYSTEM.md](https://github.com/myastroboard/myastroboard/blob/v1.10.2/docs/CACHE_SYSTEM.md#map-tile-cache)).
+
+Release notes: <https://github.com/myastroboard/myastroboard/releases/tag/v1.10.2>
+
 ## 1.10.1
 
 ### Fixes
