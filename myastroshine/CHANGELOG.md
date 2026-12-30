@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.5
+
+### Features
+
+- "Send back to Astrodex" signs the return for its own handoff (`v2=`) when MyAstroBoard, the
+  other side of this contract, announces it (`sig` claim). Older boards still get `sha256=`. See
+  docs/API.md "Astrodex integration".
+
+### Fixes
+
+- The "What's new" dialog lays release notes out properly: section titles, code blocks and
+  tables are now styled, in both themes and on a phone. The commit list and Docker section
+  stay on GitHub.
+
+Release notes: <https://github.com/myastroboard/myastroshine/releases/tag/v0.6.5>
+
 ## 0.6.4
 
 ### Fixes
