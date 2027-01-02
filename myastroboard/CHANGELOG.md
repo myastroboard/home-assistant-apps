@@ -1,5 +1,68 @@
 # Changelog
 
+## 1.11.0
+
+### Features
+
+- Instance identity: give your instance its own name, logo and short description, shown on the sign-in page, in the
+  header and for the installed app (App settings -> Identity & sharing, [CONFIGURATION.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/CONFIGURATION.md#instance-identity)).
+- The week ahead: the next seven nights scored and compared, with the hours and the best targets of each, an optional
+  "best night of the week" notification and a `best_night` Home Assistant sensor
+  (Astrophotography -> Astro weather, [ASTROPHOTOGRAPHY.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/ASTROPHOTOGRAPHY.md#week-outlook-weatherweek_outlookpy)).
+- Public page: each member can open a page anyone can read without an account, with their Astrodex pictures (except the
+  ones they exclude), filters, seven languages and a "tonight's sky" frame for other web sites. Off until the
+  administrator, then the member, turn it on
+  (App settings -> Identity & sharing, My settings -> Profile, [PUBLIC_PAGE.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/PUBLIC_PAGE.md)).
+- Planets: a score for each planet tonight, from the forecast seeing and its height, with the best moment to look
+  (Astrophotography -> Planets, [ASTROPHOTOGRAPHY.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/ASTROPHOTOGRAPHY.md#the-planetary-score-astroweatherplanetary_scorepy)).
+- Calendar: planets and bright stars hidden by the Moon, and close pairs with a bright star, with the local time and the
+  altitude to look at, and an optional notification for the remarkable ones. Adds the event type "Lunar Occultation" for the
+  Lovelace card and MyAstroDisplay ([ASTROPHOTOGRAPHY.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/ASTROPHOTOGRAPHY.md#conjunctions-and-occultations-astroweatherclose_approachespy)).
+- Supernovae and novae: the stars that have just exploded, where each one is tonight, and an optional notification. Off
+  until the administrator types the name the source asks for (App settings -> SkyTonight, then SkyTonight -> Supernovae and
+  novae, [SKYTONIGHT.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/SKYTONIGHT.md#new-supernovae-and-novae)).
+- App settings: the long Configuration page is now three, **SkyTonight**, **Identity & sharing** and **Network**. Old
+  bookmarks still work ([CONFIGURATION.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/CONFIGURATION.md#app-settings-tab-layout)).
+- MyAstroDisplay (myastrodisplay firmware): each event of the summary names its planets (`bodies`), for the screen to draw
+  the right one ([MYASTRODISPLAY_API.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/MYASTRODISPLAY_API.md)).
+- Sky map, redrawn to be readable: the best targets only, one color and shape per kind of object, a slider to move through
+  the night, your horizon, and the path of the target you select (SkyTonight -> Plot,
+  [SKYTONIGHT.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/SKYTONIGHT.md#sky-map)).
+
+### Fixes
+
+- Sky map: the constellation Bootes was listed twice in the filters.
+- SkyTonight: objects less than one degree south of the celestial equator (M 2, M 77 and about 120 others) were placed as
+  far north of it. Their altitude, score and framing are right after the next calculation.
+- Calendar: oppositions and greatest elongations are dated to their exact moment; an opposition used to read "today" for
+  ten days. A conjunction only counts as visible when both objects are up in a dark sky, no longer in daylight.
+- Calendar: oppositions, greatest elongations and retrograde motions are worded properly in Spanish, German, Italian and
+  Portuguese.
+- Calendar: a New Moon is listed once, at its exact time, and no longer on two or three nights in a row.
+- Translations: buttons and common labels (Save, Delete, Location, Seeing...) read the same on every page, and wrong ones
+  are corrected, such as "Ahorrar" for Save in Spanish or "Stornieren" for Cancel in German.
+  Machine-translated astronomy terms are corrected in Spanish, German, Italian and Portuguese, and Spanish and German now
+  always use the formal address ("usted", "Sie").
+  Portuguese is now Brazilian everywhere, no longer a mix of two variants ([7.TRANSLATIONS.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/7.TRANSLATIONS.md#shared-texts)).
+- Events banner: it keeps the same height from one event to the next, so the page below no longer moves up and down.
+- Plan My Night: the projects up tonight and the equipment buttons are readable in the light theme, the yellow one of a
+  previous plan above all, and so is the yellow "Wishlist" button everywhere.
+- Wishlist: the objects, captured ones included, are readable in every theme, and so are the outlined buttons of every page
+  and the "Add New Object" button of the Astrodex.
+- Dark hours: the best imaging window, the Moon planner and the visibility calendars now count the whole night. They
+  stopped at 18:00 and 06:00, which cut long winter nights short ([SKYTONIGHT.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/SKYTONIGHT.md)).
+- Reverse proxy: **turn off *Cache Assets* in NGINX Proxy Manager**, which the documentation advised until now. It gives
+  members' pictures to people who are not signed in. A picture no longer carries a session cookie it could keep either
+  ([6.REVERSE_PROXY.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/6.REVERSE_PROXY.md#leave-the-cache-of-the-proxy-off)).
+- Reverse proxy: data is now marked as private to whoever asked for it, so that a CDN told to cache everything does not
+  hand it to somebody else. New guide for Cloudflare ([6.REVERSE_PROXY.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/6.REVERSE_PROXY.md#behind-cloudflare)).
+- Framing: the frame of a short lens no longer overflows the picture, which now goes up to 120 degrees wide, and its field
+  of view is exact: it used to read up to 17 % too wide ([EQUIPMENT.md](https://github.com/myastroboard/myastroboard/blob/v1.11.0/docs/EQUIPMENT.md)).
+- Windows: closing the sheet of a target, or a form, opened from another window brings that window back as you left it
+  (a night of the week ahead, the year heatmap, an Astrodex sheet, the framing simulator).
+
+Release notes: <https://github.com/myastroboard/myastroboard/releases/tag/v1.11.0>
+
 ## 1.10.3
 
 ### Features
